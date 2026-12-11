@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مشفى البركات: معاينة</title>
+<meta name="claude:search" content="معاينة تفاعلية بالعربية لنظام إدارة مشفى البركات: أطباء ومرضى ومواعيد وأجهزة ومالية. Hospital management dashboard preview with sample data.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;--bg:#fff;--fg:#10242e;--card:#eef6f8;--deep:#0a4d68;--teal:#088395;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1b22;--fg:#e4f1f4;--card:#16303b;--deep:#7fd0e0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1b22;--fg:#e4f1f4;--card:#16303b;--deep:#7fd0e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif}
+header{padding:12px 16px;border-bottom:3px solid var(--teal);font-weight:700;color:var(--deep);font-size:20px}
+header span{background:linear-gradient(135deg,#0a4d68,#088395);color:#fff;border-radius:10px;padding:2px 10px;margin-left:8px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:safe center;gap:6px;padding:10px;overflow-x:auto;background:var(--card);box-shadow:0 4px 14px #0003}
+nav button{white-space:nowrap;border-radius:999px;border-color:transparent;padding:10px 18px;font-weight:600;transition:.2s}
+nav button.on{box-shadow:0 3px 10px #08839588}
+main{flex:1;padding:16px;min-width:0}
+button,select,input{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--teal);background:var(--bg);color:var(--fg)}
+button{cursor:pointer}
+button:hover,button.on{background:var(--teal);color:#fff}
+.row{background:var(--card);border-radius:12px;padding:12px;margin:8px 0;display:flex;gap:8px;justify-content:space-between;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.stats b{display:block;font-size:30px;color:var(--deep)}
+select,.full{width:100%;margin:4px 0}
+dialog{background:var(--bg);color:var(--fg);border:1px solid var(--teal);border-radius:12px;white-space:pre-line;min-width:280px}
+@media(max-width:700px){nav button{padding:8px 12px}}
+.banner{min-height:40vh;text-align:center;color:#fff;text-shadow:0 2px 6px #000,0 0 18px #000a}.banner h2{display:inline-block;margin:0;font-size:clamp(30px,6vw,58px);cursor:pointer;transition:transform .3s}.banner h2:hover,.banner h2:focus{transform:scale(1.04)}.banner p{margin:8px 0;font-size:clamp(18px,3vw,26px);opacity:0;transform:translateY(-10px);transition:.4s}.banner h2:hover+p,.banner h2:focus+p{opacity:1;transform:none}body.home .wrap{min-height:100vh;background:linear-gradient(#06142e22,#06142e88),url(img/1.jpg) center/cover}.stats{margin:10px 0}.tile{padding:16px;background:var(--card);transition:transform .15s}.tile:hover{transform:translateY(-3px)}.file{border:2px solid var(--teal);border-radius:14px;padding:0 12px;margin:12px 0}button.busy{text-decoration:line-through;border-color:#c0392b;color:#c0392b}button.busy:hover{color:#fff}
+body.deps .wrap{min-height:100vh;background:linear-gradient(#06142e66,#06142ebb),url(img/2.jpg) center/cover fixed}body.deps h2{color:#fff;text-shadow:0 2px 8px #000}.dept{display:flex;align-items:center;gap:14px;width:100%;max-width:700px;margin:10px auto;padding:14px 18px;background:var(--bg);border-radius:18px;transition:.2s}.dept i{font-style:normal;font-size:30px;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(#4cc3d955,#0a4d6855);box-shadow:0 0 14px #4cc3d9}.dept small{margin-inline-start:auto}.dept:hover{transform:scale(1.02)}.open{max-width:700px;margin:0 auto;padding:12px;background:var(--bg);border-radius:18px}
+header{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.acc{margin-inline-start:auto;display:flex;gap:8px;font-size:15px}nav{background:linear-gradient(90deg,#06344a,#088395,#06344a)}nav button{background:#ffffff2e;color:#fff}nav button:hover{background:#ffffff55}nav button.on,nav button.on:hover{background:#ffc83d;color:#06142e}body.appt{background:transparent}body.appt::after{content:"";position:fixed;inset:0;z-index:-1;background:#0b5c63 url(img/3.jpg) center/cover no-repeat}@media(max-aspect-ratio:1/1){body.appt::after{background-position:center top;background-size:contain}}body.appt main{max-width:720px;margin:45vh auto 16px;border-radius:18px;background:color-mix(in srgb,var(--bg) 82%,transparent)}
+body.devs{background:transparent}body.devs::after{content:"";position:fixed;inset:0;z-index:-1;background:#06222e url(img/4.jpg) center/cover no-repeat}@media(max-aspect-ratio:1/1){body.devs::after{background-position:center top;background-size:contain}}body.devs main{max-width:720px;margin:45vh auto 16px;border-radius:18px;background:color-mix(in srgb,var(--bg) 82%,transparent)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;height:64px;flex-wrap:nowrap;white-space:nowrap;background:#06344a;color:#fff;border-bottom-color:#4cc3d9}header button{background:#ffffff26;color:#fff;border-color:#4cc3d9}#acct{max-width:30vw;overflow:hidden;text-overflow:ellipsis}nav{top:calc(64px + env(safe-area-inset-top,0px))}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#06344a}@media(max-width:500px){header{font-size:15px;padding:8px}.acc{font-size:13px}header button{padding:6px 8px}}body.fin{background:transparent}body.fin::after{content:"";position:fixed;inset:0;z-index:-1;background:url(img/5.jpg) center/cover}body.fin main{max-width:720px;margin:35vh auto 16px;border-radius:18px;background:color-mix(in srgb,var(--bg) 85%,transparent)}
+.soc,.soc:hover{display:block;width:100%;margin:8px 0;color:#fff;border:0;transition:transform .2s}.soc:hover{transform:scale(1.03)}.soc svg{width:28px;height:28px;vertical-align:middle;margin-inline-end:6px}body.contact{background:transparent}body.contact::after{content:"";position:fixed;inset:0;z-index:-1;background:#0b1420 url(img/6.jpg) left center/auto 100% no-repeat}body.contact main{max-width:460px;margin:16px;border-radius:18px;background:color-mix(in srgb,var(--bg) 85%,transparent)}@media(max-aspect-ratio:1/1){body.contact::after{background-position:center;background-size:cover}body.contact main{margin:55vh auto 16px}}
+</style>
+</head>
+<body>
+<header><span>✚</span><bdi>Barakat Hospital</bdi> <div class="acc"><button id="acct" onclick="profile()">👤</button><button onclick="logout()">🚪 خروج</button></div></header>
+<div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
+<dialog id="dlg"></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/fontawesome.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const deps=['العظمية','القلبية','الداخلية','الجراحة العامة','الأطفال','النسائية والتوليد','العينية','الأذنية','الأسنان','الطوارئ','الأشعة والتحاليل'];
+let doctors=['سامر','ليلى','حسان','رنا','مازن','هبة','فادي','نور','ريم','طارق','دانا'].map((n,i)=>({id:'D'+(i+1),name:'د. '+n,dep:deps[i],phone:'09000000'+(10+i),email:'d'+(i+1)+'@barakat.example',nid:'000000'+(10+i),home:'دمشق',cert:'إجازة طب، اختصاص '+deps[i]+'، خبرة '+(5+i)+' سنوات',fee:100+i*10}));
+const P=(id,doc,name,age,ill,done,left)=>({id,doc,name,age,nid:'000'+id,home:'دمشق',ill,done,left,cured:false});
+let patients=[P('P1','D2','أحمد الخطيب',45,'ارتفاع ضغط','جلستان: 3/10 و10/11، دواء خافض للضغط','مراجعة شهرية وتخطيط قلب'),P('P2','D5','سلمى حداد',8,'التهاب قصبات','جلسة 1/12، مضاد حيوي','إكمال الدواء ثم مراجعة'),P('P3','D1','خالد يوسف',33,'كسر في الساعد','تجبير 20/11','صورة متابعة وعلاج فيزيائي')];
+patients.push(P('P4','D3','منى العلي',52,'سكري من النوع الثاني','تحليل تراكمي ودواء منظم','حمية ومراجعة بعد 3 أشهر'),P('P5','D4','يزن درويش',27,'التهاب زائدة','استئصال بالمنظار','فك القطب ومراجعة'),P('P6','D6','رهف سعيد',30,'متابعة حمل','فحوص دورية وإيكو','إيكو الشهر القادم'),P('P7','D7','محمود قاسم',64,'ساد (ماء أبيض)','فحص نظر وقياس العدسة','عملية زرع عدسة'),P('P8','D8','جود حمدان',12,'التهاب أذن وسطى','مضاد حيوي وقطرة','فحص سمع'),P('P9','D9','عمر الشامي',22,'تسوس ضرس','تنظيف وحشوة مؤقتة','حشوة دائمة'),P('P10','D10','هالة مراد',41,'رض بعد سقوط','إسعاف أولي وصورة أشعة','مراقبة ومراجعة'),P('P11','D11','وسيم نجار',48,'ألم ظهر مزمن','صورة رنين','قراءة التقرير وتحويل للعظمية'));
+const devices=[['الطبقي المحوري CT',600,'🌀'],['الرنين المغناطيسي MRI',900,'🧲'],['الإيكو',200,'💓'],['الأشعة السينية',100,'🦴']];
+const bookings=[],money=v=>v+' ل.س جديدة';
+const pages=['الرئيسية','الأقسام','المواعيد','الأجهزة','المالية','تواصل معنا'];
+let page=0,role='',dep=null,doc=null,pat=null,res=0,day=0,who=0,next=20;
+function say(t){$('#dlg').innerHTML=esc(t)+'<br><button onclick="dlg.close()">إغلاق</button>';$('#dlg').showModal()}
+function ask(title,labels,done){
+  $('#dlg').innerHTML=`<b>${esc(title)}</b>`+labels.map(l=>`<input class="full f" placeholder="${l}">`).join('')+'<button id="ok">حفظ</button> <button onclick="dlg.close()">إلغاء</button>';
+  $('#ok').onclick=()=>{const v=[...document.querySelectorAll('.f')].map(e=>e.value.trim());if(v.every(x=>x)){$('#dlg').close();done(v);render()}else $('#ok').textContent='املأ كل الحقول ثم احفظ'};
+  $('#dlg').showModal();
+}
+let sel=null;
+function pick(i){sel=i;render()}
+function del(k){bookings.splice(k,1);render()}
+function set(o){sel=null;if('page'in o){page=o.page;dep=doc=pat=null;res=0}if('dep'in o){dep=o.dep;doc=pat=null}if('doc'in o){doc=o.doc;pat=null}if('pat'in o)pat=o.pat;if('res'in o)res=o.res;if('day'in o)day=o.day;render()}
+const btn=(t,a,c='')=>`<button class="${c}" onclick="${a}">${t}</button>`;
+const tiles=a=>`<div class="stats">${a.join('')}</div>`;
+const tile=(t,a,on)=>`<button class="tile ${on?'on':''}" onclick="${a}">${t}</button>`;
+const row=(a,b='')=>`<div class="row"><div>${a}</div><div>${b}</div></div>`;
+const card=(t,f)=>`<div class="file"><h3>${esc(t)}</h3>${f.map(([k,v])=>row(k,esc(v))).join('')}</div>`;
+function addDep(){
+  ask('قسم جديد',['اسم القسم'],([v])=>{const n=v.replace(/[<>&"'`]/g,'').trim();if(!n||deps.includes(n))return say('الاسم فارغ أو القسم موجود');deps.push(n);dep=deps.length-1;doc=pat=null});
+}
+function addDoc(){
+  if(dep===null)return say('اختر القسم أولاً ثم اضغط "إضافة دكتور"');
+  ask('دكتور جديد في '+deps[dep],['الاسم','رقم الهاتف','البريد (الحساب)','الرقم الوطني','السكن','الشهادات والخبرات'],([name,phone,email,nid,home,cert])=>doctors.push({id:'D'+next++,name,dep:deps[dep],phone,email,nid,home,cert,fee:150}));
+}
+function addPat(){
+  if(!doc)return say('اختر القسم ثم الدكتور، وبعدها أضف المريض');
+  ask('مريض جديد',['الاسم','العمر','الرقم الشخصي','السكن','المرض','شو تعالج','شو ضلّله'],([name,age,nid,home,ill,done,left])=>patients.push({id:'P'+next++,doc,name,age,nid,home,ill,done,left,cured:false}));
+}
+function quick(f){set({page:1});say(f=='d'?'اختر القسم ثم اضغط "إضافة دكتور"':'اختر القسم ثم الدكتور ثم "إضافة مريض"')}
+function departments(){
+  const ico=['🦿','🫀','🧬','🪡','🐣','🪷','🧿','🐚','🦷','🚨','🔬'];
+  const list=inner=>btn('➕ إضافة قسم','addDep()','full')+deps.map((d,i)=>`<button class="dept ${dep===i?'on':''}" onclick="set({dep:dep===${i}?null:${i}})"><i>${ico[i]||['🧠','🫁','🩸','🧫','🪬'][i%5]}</i><b>${d}</b><small>${doctors.filter(x=>x.dep==d).length} دكتور</small></button>`+(dep===i?`<div class="open">${inner}</div>`:'')).join('');
+  if(dep===null)return list('');
+  let h=`<h3>دكاترة ${deps[dep]}</h3>`+btn('➕ إضافة دكتور','addDoc()')+tiles(doctors.filter(d=>d.dep==deps[dep]).map(d=>tile('👨‍⚕️ '+esc(d.name),`set({doc:'${d.id}'})`,doc==d.id)));
+  const d=doctors.find(x=>x.id==doc);if(!d)return list(h);
+  const mine=patients.filter(p=>p.doc==d.id);
+  h+=card(d.name,[['ID',d.id],['الهاتف',d.phone],['الحساب',d.email],['الرقم الوطني',d.nid],['السكن',d.home],['الشهادات',d.cert],['عدد المرضى',mine.length]]);
+  h+=btn('➕ إضافة مريض','addPat()')+' '+btn('🗑 حذف الدكتور',`doctors=doctors.filter(x=>x.id!='${d.id}');set({doc:null})`);
+  h+=tiles(mine.map(p=>tile('🧑 '+esc(p.name),`set({pat:'${p.id}'})`,pat==p.id)));
+  const p=mine.find(x=>x.id==pat);
+  if(p)h+=card('بطاقة المريض: '+p.name,[['ID',p.id],['العمر',p.age],['الرقم الشخصي',p.nid],['السكن',p.home],['المرض',p.ill],['شو تعالج',p.done],['شو ضلّله',p.cured?'لا شيء':p.left],['الحالة',p.cured?'✅ طاب':'⏳ قيد العلاج']])+btn(p.cured?'رجّعه قيد العلاج':'✅ طاب',`flip('${p.id}')`)+' '+btn('🗑 حذف المريض',`patients=patients.filter(x=>x.id!='${p.id}');set({pat:null})`);
+  return list(h);
+}
+function flip(id){const p=patients.find(x=>x.id==id);p.cured=!p.cured;render()}
+const options=()=>page==2?doctors.map(d=>[d.name+' ('+d.dep+')',d.fee,'👨‍⚕️',d.dep]):devices.map(d=>[...d,'الأشعة والتحاليل']);
+function slot(d,i){const t=new Date();t.setDate(t.getDate()+d);t.setHours(9,i*30,0,0);return t}
+const hm=t=>t.toTimeString().slice(0,5);
+const taken=(n,t)=>bookings.some(b=>b.res==n&&+b.at==+t);
+function booking(){
+  const o=options();
+  let h=`<h3>1. اختر ${page==2?'الدكتور':'الجهاز'}</h3>`+tiles(o.map((r,i)=>tile(`${r[2]} ${esc(r[0])}<br><small>${money(r[1])}</small>`,`set({res:${i}})`,res==i)));
+  if(page==3)h+=row('غسيل الكلى','🔧 قيد الصيانة');
+  h+=`<h3>2. اختر المريض</h3><select onchange="who=+this.value">${patients.map((p,i)=>`<option value="${i}" ${who==i?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`;
+  h+='<h3>3. اختر اليوم</h3>'+[0,1,2,3,4,5,6].map(d=>btn(slot(d,0).toLocaleDateString('ar-SY',{weekday:'short',day:'numeric'}),`set({day:${d}})`,day==d?'on':'')).join(' ');
+  h+='<h3>4. اختر الساعة</h3>'+Array.from({length:16},(_,i)=>{const t=slot(day,i);return t<new Date()?'':btn(hm(t),`pick(${i})`,sel===i?'on':o[res]&&taken(o[res][0],t)?'busy':'')}).join(' ');
+  h+='<p></p>'+btn('➕ إضافة الموعد','book(sel)','full');
+  return h+'<h3>الحجوزات</h3>'+bookings.map((b,k)=>row(esc(b.patient+' | '+b.res)+'<br>'+b.at.toLocaleString('ar-SY'),btn('🗑 حذف',`del(${k})`))).join('');
+}
+function book(i){
+  if(i===null)return say('اختر الساعة أولاً');
+  const r=options()[res],p=patients[who]||patients[0],at=slot(day,i);
+  if(!r||!p)return say('لا يوجد مريض أو دكتور');
+  if(taken(r[0],at)){
+    const alt=Array.from({length:16},(_,k)=>slot(day,k)).filter(t=>t>new Date()&&!taken(r[0],t)).slice(0,4).map(hm);
+    return say('هذا الوقت محجوز\nأوقات متاحة: '+(alt.join('، ')||'لا يوجد'));
+  }
+  bookings.push({res:r[0],price:r[1],dep:r[3],patient:p.name,at});sel=null;render();say('تم الحجز الساعة '+hm(at));
+}
+let me=null;
+function profile(){if(me)say('الاسم: '+me.n+'\nالبريد: '+me.e+'\nالهاتف: '+me.t+'\nنوع الحساب: '+me.r)}
+function render(){
+  document.body.classList.toggle('home',page==0);
+  document.body.classList.toggle('deps',page==1);
+  document.body.classList.toggle('appt',page==2);
+  document.body.classList.toggle('devs',page==3);
+  document.body.classList.toggle('fin',page==4);
+  document.body.classList.toggle('contact',page==5);
+  $('#nav').innerHTML=pages.map((p,i)=>btn(['🏠','🏥','📅','🩻','💰','📞'][i]+' '+p,`set({page:${i}})`,i==page?'on':'')).join('');
+  let h=`<h2>${pages[page]}</h2>`;
+  if(page==0){
+    const go=(t,i)=>tile(t,`set({page:${i}})`);
+    h='<div class="banner"><h2 tabindex="0">أهلاً بكم في مشفى البركات</h2><p>هون كل دقيقة إلها قيمة… وكل مريض إلو حكاية شفاء ✨</p></div>';
+    if(role!='مريض')h+=tiles([tile('➕ إضافة دكتور',"quick('d')"),tile('➕ إضافة مريض',"quick('p')")])+tiles([go(`<b>${deps.length}</b>الأقسام`,1),go(`<b>${doctors.length}</b>الأطباء`,1),go(`<b>${patients.length}</b>المرضى`,1),go(`<b>${bookings.length}</b>الحجوزات`,2)]);
+    h+=tiles([go('📅 حجز موعد',2),go('🩻 حجز جهاز',3),go('📞 تواصل معنا',5)]);
+  }
+  if(page==1)h+=departments();
+  if(page==2||page==3)h+=booking();
+  if(page==4){
+    const rev=d=>({'الجراحة العامة':1500,'النسائية والتوليد':800,'القلبية':600}[d]||0)+bookings.filter(b=>b.dep==d).reduce((s,b)=>s+b.price,0);
+    const total=deps.reduce((s,d)=>s+rev(d),0);
+    h+=row('الإيرادات',money(total))+row('الرواتب والتشغيل',money(1300))+row('<b>صافي الربح</b>',money(total-1300))+deps.map(d=>row(d,money(rev(d)))).join('');
+  }
+  if(page==5)h+=row('العنوان','دمشق (تجريبي)')+row('الطوارئ','110')+row('البريد','info@barakat.example')+'<h3>تابعونا (حسابات تجريبية)</h3>'+[['facebook','فيسبوك','Barakat Hospital Demo','#1877f2'],['instagram','انستغرام','@barakat.hospital.demo','linear-gradient(45deg,#f09433,#dc2743,#bc1888)'],['whatsapp','واتساب','0900000000','#25d366']].map(([i,n,a,c])=>`<button class="soc" style="background:${c}" onclick="say('${n}: ${a} (حساب تجريبي)')"><i class="fa-brands fa-${i}"></i> ${n}<br><small dir="ltr">${a}</small></button>`).join('');
+  $('#main').innerHTML=h;
+}
+render();
+</script>
+<style>
+#gate{position:fixed;inset:0;overflow:auto;background:#06142e;color:#fff;z-index:20;text-align:center;scroll-behavior:smooth}
+#gate[hidden]{display:none}
+.hero{min-height:100%;padding:calc(32px + env(safe-area-inset-top,0px)) 16px 24px;display:flex;flex-direction:column;align-items:center;background:linear-gradient(#06142ecc,transparent 40%,transparent 75%,#06142e),url(img/7.jpg) center 52%/cover}
+.hero h1{font-size:clamp(34px,8vw,68px);margin:0}.stars{color:#ffc83d;font-size:24px}
+.hero button{margin-top:auto}
+#gate button,#gate input,#gate select{background:#0b2447;color:#fff;border:1px solid #4cc3d9}
+#gate button{transition:.2s}#gate button:hover,#gate button.on{background:#088395}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;max-width:800px;margin:16px auto;padding:0 16px}
+.about figure{margin:0;background:#0b2447;border-radius:14px;overflow:hidden}.about img{width:100%;height:220px;object-fit:cover;transition:transform .3s}.about figure:hover img{transform:scale(1.05)}.about figcaption{position:relative;background:#0b2447;padding:12px}
+#auth{max-width:360px;margin:32px auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+#auth [hidden]{display:none}
+</style>
+<div id="gate">
+<section class="hero"><h1 dir="ltr">Barakat Hospital</h1><div class="stars">★★★★★</div><p>مشفى البركات: رعاية تثق بها، ليلاً ونهاراً</p>
+<button onclick="auth.scrollIntoView()">ابدأ الآن</button></section>
+<h2>عن المشفى</h2>
+<div class="about"><figure><img src="img/8.jpg" alt="غرف عمليات مجهزة"><figcaption><b>غرف عمليات مجهزة</b><br>إضاءة جراحية ومراقبة مستمرة للعلامات الحيوية</figcaption></figure><figure><img src="img/9.jpg" alt="الرنين المغناطيسي"><figcaption><b>الرنين المغناطيسي</b><br>تصوير دقيق للدماغ والمفاصل والعمود الفقري</figcaption></figure><figure><img src="img/10.jpg" alt="الأشعة والتشخيص"><figcaption><b>الأشعة والتشخيص</b><br>كادر يقرأ الصور على شاشات رقمية</figcaption></figure><figure><div style="height:220px;display:grid;place-items:center;font-size:80px;background:linear-gradient(135deg,#0a4d68,#088395)">📅</div><figcaption><b>حجز ذكي</b><br>مواعيد بدون تضارب، مع اقتراح أوقات بديلة</figcaption></figure></div>
+<p>11 قسماً طبياً، طوارئ 24 ساعة</p>
+<small>التقييم والمعلومات تجريبية</small>
+<div id="auth"><div><button id="t1" class="on" onclick="mode(1)">إنشاء حساب</button> <button id="t0" onclick="mode(0)">تسجيل الدخول</button></div>
+<input id="fn" placeholder="الاسم الكامل"><input id="em" type="email" placeholder="البريد الإلكتروني"><input id="ph" type="tel" placeholder="رقم الهاتف">
+<input id="pw" type="password" placeholder="كلمة المرور (6 محارف على الأقل)"><label><input type="checkbox" onchange="pw.type=this.checked?'text':'password'"> إظهار كلمة المرور</label>
+<select id="rl"><option>مريض</option><option>طبيب</option></select>
+<button id="sub" onclick="submitAuth()">إنشاء الحساب</button><div id="msg" role="status"></div><button onclick="mode(0);em.value='admin@barakat.sy';pw.value='admin123';submitAuth()">دخول كمدير (تجريبي، لصفحة المالية)</button></div>
+</div>
+<script>
+const users=[{e:'admin@barakat.sy',p:'admin123',r:'إداري',n:'المدير',t:'0900000000'}];
+const limit=r=>[...nav.children].forEach((b,i)=>b.hidden=!(r=='إداري'||(r=='طبيب'?i!=4:[0,2,3,5].includes(i))));let signing=1;
+function mode(s){signing=s;[fn,ph,rl].forEach(e=>e.hidden=!s);t1.className=s?'on':'';t0.className=s?'':'on';sub.textContent=s?'إنشاء الحساب':'دخول';msg.textContent=''}
+function submitAuth(){
+ const e=em.value.trim().toLowerCase(),p=pw.value;
+ if(signing){
+  if(!fn.value.trim()||!ph.value.trim()||!/^\S+@\S+\.\S+$/.test(e)||p.length<6)return msg.textContent='أكمل الحقول ببريد صحيح وكلمة مرور من 6 محارف';
+  if(users.some(u=>u.e==e))return msg.textContent='البريد مسجل مسبقاً';
+  users.push({e,p,r:rl.value,n:fn.value.trim(),t:ph.value.trim()});pw.value='';mode(0);msg.textContent='تم إنشاء الحساب، سجّل دخولك الآن';return}
+ const u=users.find(u=>u.e==e&&u.p==p);
+ if(!u)return msg.textContent='بيانات غير صحيحة، أو لم تنشئ حساباً بعد';
+ pw.value='';msg.textContent='';me=u;acct.textContent='👤 '+u.n;role=u.r;page=0;dep=doc=pat=null;render();
+ limit(u.r);
+ const base=render;render=()=>{base();limit(u.r)};
+ window.logout=()=>{render=base;gate.hidden=true;gate.hidden=false};
+ gate.hidden=true}
+</script>
+</body>
+</html>
